@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero coefficient is zero. The coefficient of x is one by the equation, as recorded in the example.",
+      "clause": "integer-normalized-series",
+      "conclusion": "The modulo 4 conclusion is required of the coefficients of this normalized series at every admissible index.",
+      "definitions": "PowerSeries ℤ gives the coefficient ring explicitly. Starting the sum at n = 1 means the coefficient of degree zero vanishes.",
+      "dependencies": "The target uses Mathlib PowerSeries. The fixed generating_equation and generating_unique identify the normalized series.",
+      "hypotheses": "The first premise is constantCoeff A = 0. The substituted equation gives the other condition selecting Hanna’s series.",
+      "nonvacuity": "generating_equation supplies the zero constant coefficient, the linear coefficient, and the equation for an actual integer series.",
+      "quantifiers": "The target quantifies over every integer formal series meeting the premises. The source’s definite article is justified by the fixed existence and uniqueness declarations.",
+      "scope_and_credit": "The sum and its indexing come from Hanna’s FORMULA and OFFSET. The existence and uniqueness bridge is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation forces the coefficient of x to equal one because A² starts in degree at least two and X − X² has coefficient one at degree one.",
+      "clause": "defining-equation",
+      "conclusion": "Both sides carry directly into the Lean equality. The period after the displayed equation is sentence punctuation.",
+      "definitions": "The left side substitutes X − X² into A. The right side adds X to the square of A in the same formal series ring.",
+      "dependencies": "Mathlib supplies X, subst and the ring operations. The cited uniqueness theorem takes the same equation and normalization.",
+      "hypotheses": "The inner series X − X² has zero constant coefficient, so formal substitution has its usual coefficientwise meaning. The preceding premise normalizes A.",
+      "nonvacuity": "The fixed generating_equation contains this exact substituted identity for generatingSeries over the integers.",
+      "quantifiers": "The equation is a premise on the universally bound formal series A. Here x is the formal indeterminate of the series ring.",
+      "scope_and_credit": "This is Hanna’s FORMULA (1) in A393172. The other displayed identities give alternate formulas for the series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum has no degree-zero term. The example begins with x, so the linear value belongs to the series description outside the residue classification.",
+      "clause": "coefficient-and-linear-term",
+      "conclusion": "Both residue assertions use coeff n A, the a(n) defined by the manuscript and by the opening sum of the OEIS formula section.",
+      "definitions": "constantCoeff A is evaluation at zero in the formal sense, subst is formal composition, and coeff n A extracts the coefficient of x to power n.",
+      "dependencies": "The fixed generatingSeries is PowerSeries.mk a. Rewriting by generating_unique and coeff_mk identifies the Lean coefficients with the source series.",
+      "hypotheses": "Normalization and the equation are the series premises. The linear value a(1) = 1 follows by equating terms of degree one.",
+      "nonvacuity": "generating_equation gives coeff 1 generatingSeries = 1 together with the premises. EXAMPLE starts with x + 2x² + 8x³.",
+      "quantifiers": "The coefficients are indexed by natural numbers. Both series premises force the same value of the linear coefficient for every admissible A.",
+      "scope_and_credit": "The coefficient notation expands Hanna’s generating-series convention. The fixed normalization and coefficient bridge are credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible index is two. Zero and one are excluded by the strict bound in both the source and the target.",
+      "clause": "index-domain",
+      "conclusion": "Both residue equivalences share this universal index quantifier and its premise throughout the target.",
+      "definitions": "The quantified n is the exponent of x and the argument in coeff n A, with indexing inherited from the source sum.",
+      "dependencies": "The bound is a comparison on ℕ. The fixed hanna_conjecture takes precisely n : ℕ and hn : 1 < n.",
+      "hypotheses": "The strict comparison 1 < n follows the two series premises and is the sole restriction on the coefficient index.",
+      "nonvacuity": "The series exists by generating_equation, and the bound allows two and three, which illustrate distinct residue branches.",
+      "quantifiers": "The source and Lean quantify over every index strictly greater than one. The integers and naturals in this range correspond bijectively.",
+      "scope_and_credit": "The strict lower bound is stated in Hanna’s COMMENTS. The formal result covers every such index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed exponent k = 0 yields index one, which fails the bound. The first eligible power is n = 2 with k = 1.",
+      "clause": "residue-two",
+      "conclusion": "The biconditional asserts that remainder two forces n to be a power of two and that a power of two has remainder two.",
+      "definitions": "The left side uses the integer remainder modulo positive four. The right side asserts that the index equals a natural power of two.",
+      "dependencies": "The fixed hanna_conjecture gives this biconditional as its first conjunct for the coefficients of generatingSeries.",
+      "hypotheses": "This clause is under the normalized equation premises and the bound 1 < n. The exponent may be any natural number.",
+      "nonvacuity": "Hanna’s displayed series includes a(2) = 2 and a(4) = 42, illustrating eligible powers of two with remainder two.",
+      "quantifiers": "Each admissible index n has its own existential quantifier over a nonnegative exponent k, represented as a natural number.",
+      "scope_and_credit": "The power-of-two condition and both directions occur explicitly in Hanna’s COMMENTS. TrureTuring supplies the formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one stay outside this clause. The first eligible nonpower is three, and two belongs to the residue-two case.",
+      "clause": "residue-zero",
+      "conclusion": "Hanna gives divisibility at nonpowers. Conversely, remainder zero rules out a power of two by the first biconditional and distinctness of the two remainders.",
+      "definitions": "For an integer coefficient, divisibility by four is exactly remainder zero modulo four. Every other index means outside the powers of two.",
+      "dependencies": "The second conjunct of the fixed hanna_conjecture gives the equivalence once generating_unique identifies A.",
+      "hypotheses": "The same series premises and strict bound apply to this complementary case and to the residue-two case.",
+      "nonvacuity": "The OEIS example gives a(3) = 8, illustrating a nonpower index with remainder zero. generating_equation supplies the ambient series.",
+      "quantifiers": "For every n > 1, the right side negates the existence of any natural exponent k witnessing a power of two.",
+      "scope_and_credit": "The otherwise branch is part of the same original classification in Hanna’s COMMENTS. The Lean biconditional has the equivalent force.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57dea4a3b7fb5f20df7aa58a90006580f919b0c3ab9f27f2ad6f896b744aa872",
+  "repository": "lean4human/L4H-20261210-121248-FB80-hanna-a393172-catalan-shift-square-mod-four",
+  "reviewer_operation": "site-review-9Cbhgwtpt6m5GI3AaxlnAaxWhxzbZStbLOnwtmPEwGY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire A393172 entry was checked. Its sole question is the COMMENTS classification at all indices n > 1. NAME, OFFSET, the opening sum, FORMULA (1), and EXAMPLE fix the normalized integer formal series and coefficient interpretation. The six anchored clauses include both residue cases and the strict bound. The second biconditional follows from the otherwise branch and the first biconditional. The other A393172 passages give identities, values, code, or links. A374570’s parity and convergence questions have separate coordinates.",
+  "source_digest": "d70e9074eb35f0b794842076cf43f5c7f83cb7ba1f7ddceb8cfdcb22e4a5fd76",
+  "target_id": "proposition"
+}
