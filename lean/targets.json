@@ -24,6 +24,30 @@
           "value": "该猜想完整刻画了 $A(x)$ 模 $4$ 的结果。从二次项开始，非零系数恰好出现在次数为 $2$ 的幂的位置。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero constant term and the forced linear coefficient specify the series. The modulo 4 claim begins at n = 2, includes k = 1 there, and excludes the k = 0 index n = 1.",
+        "correspondence": {
+          "conclusion": "At every n > 1, the coefficient has remainder two precisely at powers of two and remainder zero precisely at all remaining indices.",
+          "correspondence": "The fixed generating_equation and generating_unique connect the conditional universally quantified Lean target to the OEIS series. Distinctness of remainders zero and two gives the converse of the remainder-zero claim.",
+          "definitions": "PowerSeries ℤ encodes the integer formal series. PowerSeries.coeff n A is coefficient extraction, and PowerSeries.subst at X minus its square is the formal composition in FORMULA (1).",
+          "hypotheses": "The series has zero constant coefficient and satisfies A(x − x²) = x + A(x)². The linear coefficient is forced to be one, as in the OEIS example.",
+          "reviewer": "site-review-9Cbhgwtpt6m5GI3AaxlnAaxWhxzbZStbLOnwtmPEwGY",
+          "scope": "The target is the complete assertion in the single COMMENTS paragraph. The formulas and examples specify or illustrate the series. The two questions in OEIS A374570 have separate source coordinates.",
+          "source_statement": "OEIS A393172 COMMENTS gives one exhaustive modulo 4 classification for n > 1. FORMULA (1) and its preceding sum identify the particular series."
+        },
+        "dependencies": "The frozen target uses Mathlib for integer formal power series and modular notation. The fixed TrureTuring declarations identify the series and give the complete residue classification.",
+        "domains": "The series coefficients are integers. The restriction n > 1 identifies the same indices in ℤ and ℕ. The exponent k is a nonnegative integer and is represented in ℕ.",
+        "evidence": {
+          "audit_sha256": "0a01ba5bbab9f2ff6c30155bb5c67c704b7f406e24028af4149f6cb810d43c50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57dea4a3b7fb5f20df7aa58a90006580f919b0c3ab9f27f2ad6f896b744aa872"
+        },
+        "nonvacuity": "generating_equation produces a series satisfying both target premises. The entry lists a(2) = 2 and a(3) = 8, illustrating the first index in each case.",
+        "preparer": "site-publication-0d2063d54c0ee431b3030d426ea2de56fb65d5f8",
+        "reviewer": "site-review-9Cbhgwtpt6m5GI3AaxlnAaxWhxzbZStbLOnwtmPEwGY",
+        "source_sha256": "d70e9074eb35f0b794842076cf43f5c7f83cb7ba1f7ddceb8cfdcb22e4a5fd76",
+        "target_digest": "fdc04a1cc61d77fd54d61d1f7bef60c7d49ec0975d7010ae28abdb121d4a7cef"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0d2063d54c0ee431b3030d426ea2de56fb65d5f8",
         "sha256": "d70e9074eb35f0b794842076cf43f5c7f83cb7ba1f7ddceb8cfdcb22e4a5fd76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fdc04a1cc61d77fd54d61d1f7bef60c7d49ec0975d7010ae28abdb121d4a7cef"
     }
   }
